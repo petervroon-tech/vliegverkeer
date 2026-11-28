@@ -1,0 +1,46 @@
+{
+  "version": "1.1.0",
+  "commit": "74258ba",
+  "buildTime": "2026-11-28T00:15:17Z",
+  "branch": "main",
+  "environment": "online",
+  "title": "Vliegverkeer — Samenvatting & Specificaties PetersWorld",
+  "features": [
+    {
+      "icon": "🎙️",
+      "tag": "LiveATC Radio",
+      "title": "0% Computerstemmen — 100% Echte Menselijke ATC",
+      "desc": "Alle audio komt rechtstreeks van echte live radio-uitzendingen via het Icecast-cluster d.liveatc.net, zonder browser-spraaksynthese."
+    },
+    {
+      "icon": "🛬",
+      "tag": "Frequentiescheiding",
+      "title": "Strikte Scheiding Landen vs. Vertrekken",
+      "desc": "Landende toestellen stemmen af op Polderbaan Toren 2 (118.275 MHz) en Final Director (124.875 MHz); vertrek gaat via Kaagbaan (118.100 MHz) en Departure (121.200 MHz)."
+    },
+    {
+      "icon": "🎨",
+      "tag": "Radar Kleuren",
+      "title": "Vluchtfase Kleurcodering (Groen / Geel / Paars)",
+      "desc": "Dalend verkeer (#15803d), stijgend verkeer (#ca8a04) en overvliegend kruisverkeer (#6b21a8) zijn direct herkenbaar op radar en sleepspoor."
+    },
+    {
+      "icon": "📷",
+      "tag": "Camerastanden",
+      "title": "Sneltoetsen 1, 2, 3, C, F & X",
+      "desc": "Schakel direct tussen 30m grondzicht (1), 300m baanzicht (2), heel Nederland (3), Cockpit (C), Volg Vliegtuig (F) en Scherm Ordenen (X)."
+    },
+    {
+      "icon": "📱",
+      "tag": "Responsive UI",
+      "title": "Dark Glassmorphism & Mobiele KISS-Bediening",
+      "desc": "Volledig responsief ontwerp met horizontaal scrollbare tabellen, bottom-sheet modal op smartphones en nul horizontale overflow."
+    },
+    {
+      "icon": "🚀",
+      "tag": "CI/CD Online",
+      "title": "GitHub Actions & Automatische Live-Sync",
+      "desc": "Elke wijziging op main wordt automatisch gevalideerd en gedeployed naar GitHub Pages met actuele versiecontrole via version.json."
+    }
+  ]
+}

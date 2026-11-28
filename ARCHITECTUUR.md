@@ -65,7 +65,7 @@ Dit document beschrijft de technische opbouw, dataflows en componenten van het *
   - `init_world(seed)`: Initialiseert de pseudorandom seed en coördinaten.
   - `update(dt_ms, speed_factor)`: Berekent vliegbewegingen en zonnetijdcycli met sub-milliseconde precisie.
 - Validatie:
-  - Wordt automatisch geverifieerd tijdens de CI build via de macOS JavaScriptCore WebAssembly runtime (`jsc`).
+  - In `PetersWorld` wordt de WASM-binary lokaal gevalideerd via de macOS JavaScriptCore runtime (`jsc`), terwijl GitHub Actions op `ubuntu-latest` de build en publicatie naar GitHub Pages uitvoert.
 
 ---
 

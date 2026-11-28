@@ -87,6 +87,18 @@ Voor de ontwikkeling en werking van de applicatie gelden strikte voorwaarden:
 
 ---
 
+## ✈️ 3D Radar & Vluchtopsporing
+
+Alle toestellen in het Nederlandse luchtruim worden continu gevolgd via live ADS-B data en voorzien van duidelijke kleurcodering op zowel het 3D-icoon als het sleepspoor:
+
+- 🟢 **Donkergroen (`#15803d`):** Dalend verkeer (Landing / Approach), gekoppeld aan de actieve landingsbaan (zoals Polderbaan 18R).
+- 🟡 **Donkergeel (`#ca8a04`):** Stijgend verkeer (Departure / Takeoff), gekoppeld aan de vertrekbaan (zoals Kaagbaan 24).
+- 🟣 **Donkerpaars (`#6b21a8`):** Overvliegend verkeer op kruishoogte (En route).
+
+De **Flightradar Card** toont bij selectie direct roepnaam, registratie, maatschappij, toesteltype, hoogte, grondsnelheid, koers en de actieve start- of landingsbaan.
+
+---
+
 ## 📷 Camerastanden & Baanzicht
 
 | Sneltoets | Modus | Beschrijving |
@@ -116,6 +128,14 @@ Alle panelen binnen de applicatie zijn ontworpen voor maximale gebruikersvrijhei
 - **Audio Pipeline:** HTML5 MediaElement gekoppeld aan de actieve LiveATC stream (`https://d.liveatc.net/${mount}`), met veilige Web Audio doorverbinding naar `audioCtx.destination` en universele ontgrendeling voor Safari, Chrome en Edge.
 - **WASM Acceleratie:** Hand-geoptimaliseerde WebAssembly bytecode (`petersworld.wasm`) gecompileerd via `build.py` voor realtime simulatieticks en versiecontrole.
 - **CI/CD:** GitHub Actions workflow bouwt en test bytecode en publiceert automatisch naar GitHub Pages.
+
+---
+
+## 🚀 Deployment & GitHub Online Standaard
+
+Alle wijzigingen worden direct via GitHub gepubliceerd zonder lokale servers:
+- **Automatische build & deploy:** `.github/workflows/deploy.yml` draait bij elke push naar `main`, valideert via `build.py` de documentatie en `version.json`, en publiceert direct naar GitHub Pages.
+- **Live synchronisatie:** De portal controleert periodiek `version.json` en toont alle actuele functionaliteiten in het `💡 Help`-venster met de badge `✓ Altijd Actueel`.
 
 ---
 

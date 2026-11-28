@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vliegverkeer — Samenvatting & Specificaties PetersWorld</title>
   <meta name="description" content="Officiële samenvatting, specificaties en architectuur van PetersWorld Realtime Vluchtradar Nederland & Schiphol Live ATC." />
   <style>
@@ -29,6 +29,10 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -39,7 +43,7 @@
       align-items: center;
       padding: 24px 16px 48px;
       line-height: 1.6;
-      background-image: 
+      background-image:
         radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 80% 85%, rgba(192, 132, 252, 0.06) 0%, transparent 40%);
     }
@@ -59,6 +63,7 @@
       border-radius: 16px;
       padding: 24px;
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
@@ -85,6 +90,7 @@
       border: 1px solid var(--cyan);
       width: 48px;
       height: 48px;
+      flex-shrink: 0;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -153,15 +159,17 @@
     .btn-cta {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
-      border: none;
+      border: 1px solid transparent;
+      font-family: inherit;
     }
 
     .btn-cta.primary {
@@ -185,15 +193,26 @@
       background: rgba(56, 189, 248, 0.15);
     }
 
+    .btn-cta.help {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .btn-cta.help:hover {
+      background: rgba(34, 197, 94, 0.24);
+    }
+
     /* ── Tab Navigation ── */
     .tabs-nav {
       display: flex;
       gap: 6px;
       background: rgba(0, 0, 0, 0.45);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
 
@@ -205,8 +224,8 @@
       flex: 1;
       min-width: 130px;
       padding: 8px 12px;
-      border-radius: 7px;
-      border: none;
+      border-radius: 8px;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       font-size: 0.78rem;
@@ -215,6 +234,7 @@
       transition: all 0.2s ease;
       white-space: nowrap;
       text-align: center;
+      font-family: inherit;
     }
 
     .tab-btn:hover {
@@ -223,7 +243,7 @@
 
     .tab-btn.active {
       background: var(--cyan-dim);
-      border: 1px solid var(--cyan);
+      border-color: var(--cyan);
       color: #fff;
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
@@ -236,6 +256,7 @@
       border-radius: 16px;
       padding: 24px;
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       flex-direction: column;
       gap: 20px;
@@ -258,14 +279,14 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 14px;
     }
 
     .card {
       background: rgba(15, 23, 42, 0.6);
       border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -279,6 +300,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .card-body {
@@ -288,16 +310,25 @@
     }
 
     /* ── Table Styling ── */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     table {
       width: 100%;
+      min-width: 580px;
       border-collapse: collapse;
       font-size: 0.80rem;
       font-family: var(--font-mono);
-      margin-top: 6px;
     }
 
     th, td {
-      padding: 8px 10px;
+      padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -305,7 +336,12 @@
     th {
       color: var(--cyan);
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     tr:hover td {
@@ -313,27 +349,146 @@
     }
 
     .badge-green {
+      display: inline-block;
+      white-space: nowrap;
       color: #86efac;
       background: rgba(34, 197, 94, 0.15);
       border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
     }
 
     .badge-yellow {
+      display: inline-block;
+      white-space: nowrap;
       color: #fde047;
       background: rgba(202, 138, 4, 0.18);
       border: 1px solid rgba(202, 138, 4, 0.35);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
     }
 
     .badge-purple {
+      display: inline-block;
+      white-space: nowrap;
       color: #d8b4fe;
       background: rgba(107, 33, 168, 0.25);
       border: 1px solid rgba(107, 33, 168, 0.4);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    /* ── Help Modal ── */
+    .help-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .help-modal.open {
+      display: flex;
+    }
+
+    .help-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .help-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      background: rgba(8, 18, 36, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .help-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .help-title-wrap h2 {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .help-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .help-close:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .help-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .help-meta {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .help-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      width: fit-content;
     }
 
     /* ── Footer ── */
@@ -341,7 +496,97 @@
       text-align: center;
       font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 16px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* ── Smartphones (<= 680px) ── */
+    @media (max-width: 680px) {
+      body {
+        padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+      }
+
+      .container {
+        gap: 14px;
+      }
+
+      header,
+      .tab-panel {
+        padding: 16px 14px;
+        border-radius: 14px;
+        gap: 14px;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      .subtitle {
+        font-size: 0.74rem;
+      }
+
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.5rem;
+      }
+
+      .pill {
+        font-size: 0.66rem;
+        padding: 3px 8px;
+      }
+
+      .btn-cta {
+        font-size: 0.76rem;
+        padding: 9px 14px;
+        flex: 1 1 auto;
+      }
+
+      .tab-btn {
+        min-width: 112px;
+        font-size: 0.72rem;
+        padding: 7px 10px;
+      }
+
+      .section-title {
+        font-size: 1rem;
+      }
+
+      .card-title {
+        font-size: 0.82rem;
+      }
+
+      .card-body {
+        font-size: 0.76rem;
+      }
+
+      table {
+        font-size: 0.72rem;
+      }
+
+      th, td {
+        padding: 8px 9px;
+      }
+
+      .help-modal {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .help-dialog {
+        max-width: 100%;
+        max-height: 88vh;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .help-header,
+      .help-body {
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
@@ -353,8 +598,8 @@
         <div class="brand-wrap">
           <div class="brand-icon">✈️</div>
           <div>
-            <h1>Vliegverkeer & PetersWorld</h1>
-            <div class="subtitle">Officiële Specificaties, Architectuur & Samenvatting</div>
+            <h1>Vliegverkeer &amp; PetersWorld</h1>
+            <div class="subtitle">Officiële Specificaties, Architectuur &amp; Samenvatting</div>
           </div>
         </div>
         <div class="badges-row">
@@ -375,21 +620,24 @@
         <a href="https://github.com/petervroon-tech/PetersWorld" target="_blank" rel="noopener noreferrer" class="btn-cta secondary">
           <span>📂 Bekijk Broncode op GitHub</span>
         </a>
+        <button type="button" id="btnHelpOpen" class="btn-cta help">
+          <span>💡 Help</span>
+        </button>
       </div>
     </header>
 
     <!-- Tabbed Navigation -->
-    <nav class="tabs-nav" aria-label="Hoofdnavigatie">
-      <button class="tab-btn active" data-tab="tab-overview">📖 1. Overzicht</button>
-      <button class="tab-btn" data-tab="tab-radio">📻 2. Live Radio</button>
-      <button class="tab-btn" data-tab="tab-flights">✈️ 3. Vliegverkeer</button>
-      <button class="tab-btn" data-tab="tab-camera">📷 4. Camera's</button>
-      <button class="tab-btn" data-tab="tab-specs">🏗️ 5. Specificaties</button>
+    <nav class="tabs-nav" role="tablist" aria-label="Hoofdnavigatie">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="tab-overview">📖 1. Overzicht</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-radio" data-tab="tab-radio">📻 2. Live Radio</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-flights" data-tab="tab-flights">✈️ 3. Vliegverkeer</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-camera" data-tab="tab-camera">📷 4. Camera's</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-specs" data-tab="tab-specs">🏗️ 5. Specificaties</button>
     </nav>
 
     <!-- Tab 1: Overzicht & Kernwaarden -->
-    <section class="tab-panel active" id="tab-overview">
-      <h2 class="section-title"><span>🌟</span> Kernwaarden & Eisen</h2>
+    <section class="tab-panel active" id="tab-overview" role="tabpanel">
+      <h2 class="section-title"><span>🌟</span> Kernwaarden &amp; Eisen</h2>
       <div class="grid-2">
         <div class="card">
           <div class="card-title"><span>🎙️</span> 0% Computerstemmen</div>
@@ -410,7 +658,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title"><span>📱</span> Mobile & Tablet ("KISS")</div>
+          <div class="card-title"><span>📱</span> Mobile &amp; Tablet ("KISS")</div>
           <div class="card-body">
             Geoptimaliseerd voor touch-bediening met vergrote aanraaksferen, inklapbare bottom-sheets en directe klik/tap feedback.
           </div>
@@ -419,70 +667,72 @@
     </section>
 
     <!-- Tab 2: Live Radio & Frequenties -->
-    <section class="tab-panel" id="tab-radio">
-      <h2 class="section-title"><span>📻</span> Live ATC Frequenties Schiphol & Regio</h2>
+    <section class="tab-panel" id="tab-radio" role="tabpanel">
+      <h2 class="section-title"><span>📻</span> Live ATC Frequenties Schiphol &amp; Regio</h2>
       <p style="font-size:0.82rem;color:#cbd5e1;">
         Alle audiostream-verbindingen lopen direct via HTTPS naar het officiële LiveATC distributiepunt.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Station / Functie</th>
-            <th>Frequentie</th>
-            <th>Beschrijving</th>
-            <th>Type</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Polderbaan Toren 2 (18R)</strong></td>
-            <td>118.275 MHz</td>
-            <td>Dé primaire landingsbaan van Schiphol</td>
-            <td><span class="badge-green">🛬 Uitsluitend Landen</span></td>
-          </tr>
-          <tr>
-            <td><strong>Final Director</strong></td>
-            <td>124.875 MHz</td>
-            <td>ILS Oplijning en naderingsregie</td>
-            <td><span class="badge-green">🛬 Nadering</span></td>
-          </tr>
-          <tr>
-            <td><strong>Kaagbaan Toren 1</strong></td>
-            <td>118.100 MHz</td>
-            <td>Starts Kaagbaan & Aalsmeerbaan</td>
-            <td><span class="badge-yellow">🛫 Vertrek</span></td>
-          </tr>
-          <tr>
-            <td><strong>Departure Noord</strong></td>
-            <td>121.200 MHz</td>
-            <td>Klimmend verkeer richting NO/NW</td>
-            <td><span class="badge-yellow">🛫 Vertrek</span></td>
-          </tr>
-          <tr>
-            <td><strong>Zwanenburgerbaan Toren 3</strong></td>
-            <td>119.900 MHz</td>
-            <td>Baan 18C/36C en Buitenveldert</td>
-            <td><span class="badge-purple">✈️ Gemengd</span></td>
-          </tr>
-          <tr>
-            <td><strong>Amsterdam Radar</strong></td>
-            <td>124.300 MHz</td>
-            <td>Bovenste luchtruim Nederland</td>
-            <td><span class="badge-purple">✈️ En Route</span></td>
-          </tr>
-          <tr>
-            <td><strong>Schiphol Delivery</strong></td>
-            <td>121.980 MHz</td>
-            <td>Vluchtklaringen aan de gate</td>
-            <td><span class="badge-purple">📋 Klaringen</span></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Station / Functie</th>
+              <th>Frequentie</th>
+              <th>Beschrijving</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Polderbaan Toren 2 (18R)</strong></td>
+              <td>118.275 MHz</td>
+              <td>Dé primaire landingsbaan van Schiphol</td>
+              <td><span class="badge-green">🛬 Uitsluitend Landen</span></td>
+            </tr>
+            <tr>
+              <td><strong>Final Director</strong></td>
+              <td>124.875 MHz</td>
+              <td>ILS Oplijning en naderingsregie</td>
+              <td><span class="badge-green">🛬 Nadering</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kaagbaan Toren 1</strong></td>
+              <td>118.100 MHz</td>
+              <td>Starts Kaagbaan &amp; Aalsmeerbaan</td>
+              <td><span class="badge-yellow">🛫 Vertrek</span></td>
+            </tr>
+            <tr>
+              <td><strong>Departure Noord</strong></td>
+              <td>121.200 MHz</td>
+              <td>Klimmend verkeer richting NO/NW</td>
+              <td><span class="badge-yellow">🛫 Vertrek</span></td>
+            </tr>
+            <tr>
+              <td><strong>Zwanenburgerbaan Toren 3</strong></td>
+              <td>119.900 MHz</td>
+              <td>Baan 18C/36C en Buitenveldert</td>
+              <td><span class="badge-purple">✈️ Gemengd</span></td>
+            </tr>
+            <tr>
+              <td><strong>Amsterdam Radar</strong></td>
+              <td>124.300 MHz</td>
+              <td>Bovenste luchtruim Nederland</td>
+              <td><span class="badge-purple">✈️ En Route</span></td>
+            </tr>
+            <tr>
+              <td><strong>Schiphol Delivery</strong></td>
+              <td>121.980 MHz</td>
+              <td>Vluchtklaringen aan de gate</td>
+              <td><span class="badge-purple">📋 Klaringen</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Tab 3: Vliegverkeer & Kleuren -->
-    <section class="tab-panel" id="tab-flights">
-      <h2 class="section-title"><span>✈️</span> Vluchtopsporing & Radar Kleurcodering</h2>
+    <section class="tab-panel" id="tab-flights" role="tabpanel">
+      <h2 class="section-title"><span>✈️</span> Vluchtopsporing &amp; Radar Kleurcodering</h2>
       <div class="grid-2">
         <div class="card">
           <div class="card-title"><span style="color:#22c55e;">●</span> 🛬 Dalend Verkeer (Groen)</div>
@@ -512,8 +762,8 @@
     </section>
 
     <!-- Tab 4: Camera & Besturing -->
-    <section class="tab-panel" id="tab-camera">
-      <h2 class="section-title"><span>📷</span> Camerastanden & Sneltoetsen</h2>
+    <section class="tab-panel" id="tab-camera" role="tabpanel">
+      <h2 class="section-title"><span>📷</span> Camerastanden &amp; Sneltoetsen</h2>
       <div class="grid-2">
         <div class="card">
           <div class="card-title"><span>🔍</span> Sneltoets <code>1</code>: 30m Grondzicht</div>
@@ -543,7 +793,7 @@
     </section>
 
     <!-- Tab 5: Specificaties & Architectuur -->
-    <section class="tab-panel" id="tab-specs">
+    <section class="tab-panel" id="tab-specs" role="tabpanel">
       <h2 class="section-title"><span>🏗️</span> Technische Specificaties</h2>
       <div class="grid-2">
         <div class="card">
@@ -565,9 +815,9 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title">CI/CD & GitHub Pages</div>
+          <div class="card-title">CI/CD &amp; GitHub Pages</div>
           <div class="card-body">
-            Volautomatische GitHub Actions deployment bij elke commit, inclusief bytecode compilatie en cache-invalidering.
+            Volautomatische GitHub Actions deployment bij elke commit, inclusief validatie en automatische live-update via <code>version.json</code>.
           </div>
         </div>
       </div>
@@ -575,22 +825,118 @@
 
     <!-- Footer -->
     <footer>
-      Ontwikkeld door en voor <strong>Peter Vroon</strong> &bull; PetersWorld & Vliegverkeer Platform &bull; GitHub Pages
+      <div>Ontwikkeld door en voor <strong>Peter Vroon</strong> &bull; PetersWorld &amp; Vliegverkeer Platform &bull; GitHub Pages</div>
+      <div id="buildStatusBadge" class="pill cyan">📖 Documentatie gesynchroniseerd met GitHub Pages</div>
     </footer>
   </div>
+
+  <!-- Help Modal (gesynchroniseerd met version.json) -->
+  <aside id="helpModal" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-backdrop" id="helpBackdrop"></div>
+    <div class="help-dialog">
+      <div class="help-header">
+        <div class="help-title-wrap">
+          <h2 id="helpModalTitle">💡 Handleiding &amp; Mogelijkheden</h2>
+          <span class="pill green">✓ Altijd Actueel</span>
+        </div>
+        <button type="button" class="help-close" id="btnHelpClose" aria-label="Sluiten">✕</button>
+      </div>
+      <div class="help-body">
+        <div id="helpBuildMeta" class="help-meta">Versie wordt geladen vanuit version.json...</div>
+        <div id="helpFeaturesGrid" class="help-features-grid"></div>
+      </div>
+    </div>
+  </aside>
 
   <script>
     // Tab navigatie switcher
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        const targetId = btn.dataset.tab;
-        const targetPanel = document.getElementById(targetId);
+        btn.setAttribute('aria-selected', 'true');
+        const targetPanel = document.getElementById(btn.dataset.tab);
         if (targetPanel) targetPanel.classList.add('active');
       });
     });
+
+    // Help modal & dynamische version.json synchronisatie
+    const helpModal = document.getElementById('helpModal');
+    const btnHelpOpen = document.getElementById('btnHelpOpen');
+    const btnHelpClose = document.getElementById('btnHelpClose');
+    const helpBackdrop = document.getElementById('helpBackdrop');
+    const helpBuildMeta = document.getElementById('helpBuildMeta');
+    const helpFeaturesGrid = document.getElementById('helpFeaturesGrid');
+    const buildStatusBadge = document.getElementById('buildStatusBadge');
+
+    let activeVersionKey = null;
+
+    function openHelp() {
+      helpModal.classList.add('open');
+    }
+
+    function closeHelp() {
+      helpModal.classList.remove('open');
+    }
+
+    btnHelpOpen.addEventListener('click', openHelp);
+    btnHelpClose.addEventListener('click', closeHelp);
+    helpBackdrop.addEventListener('click', closeHelp);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && helpModal.classList.contains('open')) closeHelp();
+    });
+
+    function renderVersionData(data) {
+      const versionStr = `v${data.version} (${data.commit}) • Build ${data.buildTime}`;
+      helpBuildMeta.textContent = `Bron: version.json • ${versionStr}`;
+      buildStatusBadge.textContent = `✓ Live Build ${versionStr}`;
+
+      helpFeaturesGrid.innerHTML = '';
+      (data.features || []).forEach(feat => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const tag = document.createElement('span');
+        tag.className = 'feature-tag';
+        tag.textContent = `${feat.icon || '✨'} ${feat.tag}`;
+
+        const title = document.createElement('div');
+        title.className = 'card-title';
+        title.textContent = feat.title;
+
+        const desc = document.createElement('div');
+        desc.className = 'card-body';
+        desc.textContent = feat.desc;
+
+        card.append(tag, title, desc);
+        helpFeaturesGrid.appendChild(card);
+      });
+    }
+
+    async function syncVersion(isPoll = false) {
+      try {
+        const res = await fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const key = `${data.version}:${data.commit}:${data.buildTime}`;
+        if (isPoll && activeVersionKey && activeVersionKey !== key) {
+          window.location.reload();
+          return;
+        }
+        activeVersionKey = key;
+        renderVersionData(data);
+      } catch (err) {
+        if (!isPoll) {
+          helpBuildMeta.textContent = 'Offline of versiecontrole niet bereikbaar.';
+        }
+      }
+    }
+
+    syncVersion(false);
+    setInterval(() => syncVersion(true), 60000);
   </script>
 </body>
 </html>

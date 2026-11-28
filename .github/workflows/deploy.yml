@@ -25,6 +25,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Build & Valideer documentatie
+        run: python3 build.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
