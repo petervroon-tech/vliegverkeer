@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vliegverkeer — Samenvatting & Specificaties PetersWorld</title>
   <meta name="description" content="Officiële samenvatting, specificaties en architectuur van PetersWorld Realtime Vluchtradar Nederland & Schiphol Live ATC." />
+  <meta name="theme-color" content="#030712" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #030712;
@@ -239,6 +241,18 @@
 
     .tab-btn:hover {
       color: #fff;
+    }
+
+    .tab-btn:focus-visible,
+    .btn-cta:focus-visible,
+    .help-close:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .tab-panel:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
     }
 
     .tab-btn.active {
@@ -628,15 +642,15 @@
 
     <!-- Tabbed Navigation -->
     <nav class="tabs-nav" role="tablist" aria-label="Hoofdnavigatie">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="tab-overview">📖 1. Overzicht</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-radio" data-tab="tab-radio">📻 2. Live Radio</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-flights" data-tab="tab-flights">✈️ 3. Vliegverkeer</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-camera" data-tab="tab-camera">📷 4. Camera's</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-specs" data-tab="tab-specs">🏗️ 5. Specificaties</button>
+      <button type="button" class="tab-btn active" role="tab" id="tabbtn-overview" aria-selected="true" tabindex="0" aria-controls="tab-overview" data-tab="tab-overview">📖 1. Overzicht</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-radio" aria-selected="false" tabindex="-1" aria-controls="tab-radio" data-tab="tab-radio">📻 2. Live Radio</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-flights" aria-selected="false" tabindex="-1" aria-controls="tab-flights" data-tab="tab-flights">✈️ 3. Vliegverkeer</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-camera" aria-selected="false" tabindex="-1" aria-controls="tab-camera" data-tab="tab-camera">📷 4. Camera's</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-specs" aria-selected="false" tabindex="-1" aria-controls="tab-specs" data-tab="tab-specs">🏗️ 5. Specificaties</button>
     </nav>
 
     <!-- Tab 1: Overzicht & Kernwaarden -->
-    <section class="tab-panel active" id="tab-overview" role="tabpanel">
+    <section class="tab-panel active" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview" tabindex="0">
       <h2 class="section-title"><span>🌟</span> Kernwaarden &amp; Eisen</h2>
       <div class="grid-2">
         <div class="card">
@@ -667,7 +681,7 @@
     </section>
 
     <!-- Tab 2: Live Radio & Frequenties -->
-    <section class="tab-panel" id="tab-radio" role="tabpanel">
+    <section class="tab-panel" id="tab-radio" role="tabpanel" aria-labelledby="tabbtn-radio" tabindex="0">
       <h2 class="section-title"><span>📻</span> Live ATC Frequenties Schiphol &amp; Regio</h2>
       <p style="font-size:0.82rem;color:#cbd5e1;">
         Alle audiostream-verbindingen lopen direct via HTTPS naar het officiële LiveATC distributiepunt.
@@ -731,7 +745,7 @@
     </section>
 
     <!-- Tab 3: Vliegverkeer & Kleuren -->
-    <section class="tab-panel" id="tab-flights" role="tabpanel">
+    <section class="tab-panel" id="tab-flights" role="tabpanel" aria-labelledby="tabbtn-flights" tabindex="0">
       <h2 class="section-title"><span>✈️</span> Vluchtopsporing &amp; Radar Kleurcodering</h2>
       <div class="grid-2">
         <div class="card">
@@ -762,7 +776,7 @@
     </section>
 
     <!-- Tab 4: Camera & Besturing -->
-    <section class="tab-panel" id="tab-camera" role="tabpanel">
+    <section class="tab-panel" id="tab-camera" role="tabpanel" aria-labelledby="tabbtn-camera" tabindex="0">
       <h2 class="section-title"><span>📷</span> Camerastanden &amp; Sneltoetsen</h2>
       <div class="grid-2">
         <div class="card">
@@ -793,7 +807,7 @@
     </section>
 
     <!-- Tab 5: Specificaties & Architectuur -->
-    <section class="tab-panel" id="tab-specs" role="tabpanel">
+    <section class="tab-panel" id="tab-specs" role="tabpanel" aria-labelledby="tabbtn-specs" tabindex="0">
       <h2 class="section-title"><span>🏗️</span> Technische Specificaties</h2>
       <div class="grid-2">
         <div class="card">
@@ -849,18 +863,34 @@
   </aside>
 
   <script>
-    // Tab navigatie switcher
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        const targetPanel = document.getElementById(btn.dataset.tab);
-        if (targetPanel) targetPanel.classList.add('active');
+    // Tab navigatie switcher (met pijltjestoetsen, Home en End)
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+
+    function activateTab(btn, focus = false) {
+      tabBtns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const targetPanel = document.getElementById(btn.dataset.tab);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (focus) btn.focus();
+    }
+
+    tabBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabBtns[(i + 1) % tabBtns.length];
+        else if (e.key === 'ArrowLeft') next = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+        else if (e.key === 'Home') next = tabBtns[0];
+        else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next, true);
+        }
       });
     });
 
@@ -875,19 +905,46 @@
 
     let activeVersionKey = null;
 
+    let lastFocusedBeforeHelp = null;
+
     function openHelp() {
+      lastFocusedBeforeHelp = document.activeElement;
       helpModal.classList.add('open');
+      btnHelpClose.focus();
     }
 
     function closeHelp() {
       helpModal.classList.remove('open');
+      if (lastFocusedBeforeHelp && typeof lastFocusedBeforeHelp.focus === 'function') {
+        lastFocusedBeforeHelp.focus();
+      }
+      lastFocusedBeforeHelp = null;
     }
 
     btnHelpOpen.addEventListener('click', openHelp);
     btnHelpClose.addEventListener('click', closeHelp);
     helpBackdrop.addEventListener('click', closeHelp);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && helpModal.classList.contains('open')) closeHelp();
+      if (!helpModal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        closeHelp();
+      } else if (e.key === 'Tab') {
+        // Focus-trap: houd Tab binnen de modal
+        const focusables = helpModal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!helpModal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     function renderVersionData(data) {

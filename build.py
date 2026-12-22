@@ -48,7 +48,7 @@ def update_version_json() -> dict:
 
 
 def validate_files() -> None:
-    required = ["index.html", "README.md", "SPECIFICATIES.md", "ARCHITECTUUR.md", "version.json", ".nojekyll"]
+    required = ["index.html", "README.md", "SPECIFICATIES.md", "ARCHITECTUUR.md", "version.json", ".nojekyll", "favicon.svg"]
     for name in required:
         path = os.path.join(ROOT, name)
         if not os.path.exists(path):
@@ -57,9 +57,23 @@ def validate_files() -> None:
     with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
         html = f.read()
 
-    for token in ["<!DOCTYPE html>", "id=\"helpModal\"", "version.json", "table-wrap"]:
+    for token in [
+        "<!DOCTYPE html>",
+        "id=\"helpModal\"",
+        "version.json",
+        "table-wrap",
+        "rel=\"icon\"",
+        "name=\"theme-color\"",
+    ]:
         if token not in html:
             raise ValueError(f"Verwacht element ontbreekt in index.html: {token}")
+
+    # Toegankelijkheid: elke tab verwijst naar een bestaand paneel en omgekeerd
+    ids = set(re.findall(r'\bid="([^"]+)"', html))
+    for attr in ("aria-controls", "aria-labelledby"):
+        for target in re.findall(attr + r'="([^"]+)"', html):
+            if target not in ids:
+                raise ValueError(f"{attr} verwijst naar onbekend id: {target}")
 
     with open(os.path.join(ROOT, "README.md"), "r", encoding="utf-8") as f:
         readme = f.read()
